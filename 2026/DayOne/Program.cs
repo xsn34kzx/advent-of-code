@@ -3,29 +3,18 @@
     Dictionary<int, int> dictionary = [];
     PriorityQueue<int, int> queueLeast = new();
     PriorityQueue<int, int> queueMost = new();
-    StreamReader streamReader = new(args[0]);
-    string? line = streamReader.ReadLine();
 
-    while (line != null)
+    foreach (string line in File.ReadLines(args[0]))
     {
-        try
+        var id = int.Parse(line);
+        if (dictionary.TryGetValue(id, out int count))
         {
-            var id = int.Parse(line);
-            if (dictionary.TryGetValue(id, out int count))
-            {
-                dictionary[id] = count + 1;
-            }
-            else
-            {
-                dictionary[id] = 1;
-            }
+            dictionary[id] = count + 1;
         }
-        catch
+        else
         {
-            Console.WriteLine($"\"{line}\" could not be parsed as an integer; skipping it!");
+            dictionary[id] = 1;
         }
-
-        line = streamReader.ReadLine();
     }
 
     foreach (var pair in dictionary)
@@ -43,6 +32,8 @@
     }
 
     Console.WriteLine(
-        $"Multiplying the 3 IDs that:\n - Appear the most, {answerMost}\n - Appear the least, {answerLeast}"
+        $@"Multiplying the 3 IDs that:
+    - Appear the most, {answerMost}
+    - Appear the least, {answerLeast}"
     );
 }

@@ -11,15 +11,15 @@
         { 'v', 5 },
     };
 
-    string? line = streamReader.ReadLine();
+    string line = streamReader.ReadLine()!;
 
-    if (line != null)
-    {
-        Console.WriteLine($"Distance traveled by robot: {CalculateTotalDistance(distances, line)}");
-        Console.WriteLine(
-            $"Distance that could be traveled by robot: {CalculateMaximumDistance(distances, line)}"
-        );
-    }
+    Console.WriteLine(
+        $@"Distance traveled by robot:
+    - With current program, {CalculateTotalDistance(distances, line)}
+    - With maximized program, {CalculateMaximumDistance(distances, line)}"
+    );
+
+    streamReader.Close();
 }
 
 int CalculateTotalDistance(Dictionary<char, int> distances, string line)
